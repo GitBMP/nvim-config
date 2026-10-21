@@ -10,7 +10,7 @@ return {
     "williamboman/mason-lspconfig.nvim",
     lazy = false,
     opts = {
-      ensure_installed = { "pyright", "clangd", "rust_analyzer" },
+      ensure_installed = { "pyright", "clangd", "rust_analyzer", "ts_ls", "eslint" }, -- new
     },
   },
   {
@@ -26,9 +26,13 @@ return {
           },
         },
       })
+      vim.lsp.config("ts_ls", {})  -- new: TypeScript language server
+      vim.lsp.config("eslint", {}) -- new: ESLint linter
       vim.lsp.enable("pyright")
       vim.lsp.enable("clangd")
       vim.lsp.enable("rust_analyzer")
+      vim.lsp.enable("ts_ls")  -- new
+      vim.lsp.enable("eslint") -- new
 
       vim.api.nvim_create_autocmd("BufWritePre", {
         pattern = "*.rs",

@@ -7,15 +7,22 @@ return {
       require("nvim-treesitter.install").compilers = { "zig" }
     end
 
-    local languages = {
-      "python", "cpp", "javascript",
+    -- parsers to download and compile
+    local parsers = {
+      "python", "cpp", "javascript", "typescript", "tsx",
       "html", "css", "json", "lua", "rust", "toml",
     }
 
-    require("nvim-treesitter").install(languages)
+    -- filetypes that use treesitter highlighting
+    local filetypes = {
+      "python", "cpp", "javascript", "typescript", "typescriptreact",
+      "html", "css", "json", "lua", "rust", "toml",
+    }
+
+    require("nvim-treesitter").install(parsers)
 
     vim.api.nvim_create_autocmd("FileType", {
-      pattern = languages,
+      pattern = filetypes,
       callback = function()
         pcall(vim.treesitter.start)
       end,
