@@ -11,3 +11,11 @@ vim.opt.signcolumn = "yes"     -- Spalte links für LSP-Fehlerzeichen, springt n
 vim.opt.updatetime = 250       -- Schnellere UI-Updates
 vim.opt.splitright = true      -- Vertikale Splits gehen nach rechts
 vim.opt.splitbelow = true      -- Horizontale Splits gehen nach unten
+
+-- Kommentar-Zeichen (// oder *) nicht auf neue Zeile übernehmen (Enter, o, O)
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "*",
+    callback = function()
+        vim.opt_local.formatoptions:remove({ "r", "o" })
+    end,
+})
