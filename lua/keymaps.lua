@@ -20,10 +20,6 @@ map("v", ">", ">gv", { desc = "Einrücken rechts" })
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Zeile runter" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Zeile hoch" })
 
--- Dateien switchen :e open_new
-vim.keymap.set("n", "<Tab>", ":bn<CR>")
-vim.keymap.set("n", "<S-Tab>", ":bp<CR>")
-
 -- Tab / Shift Tab for indentation in Visual
 vim.keymap.set("v", "<Tab>", ">gv", { noremap = true, silent = true })
 vim.keymap.set("v", "<S-Tab>", "<gv", { noremap = true, silent = true })
@@ -36,3 +32,9 @@ vim.keymap.set("n", "<A-Down>", ":m .+1<CR>==", { noremap = true, silent = true 
 vim.keymap.set("n", "<A-Up>", ":m .-2<CR>==", { noremap = true, silent = true })
 vim.keymap.set("v", "<A-Down>", ":m '>+1<CR>gv=gv", { noremap = true, silent = true })
 vim.keymap.set("v", "<A-Up>", ":m '<-2<CR>gv=gv", { noremap = true, silent = true })
+
+-- Only y writes to the system clipboard; d/c/x stay local
+map({ "n", "v" }, "y", '"+y', { desc = "Yank to clipboard" })
+map("n", "Y", '"+y$', { desc = "Yank line end to clipboard" })
+map({ "n", "v" }, "p", '"+p', { desc = "Paste from clipboard" })
+map({ "n", "v" }, "P", '"+P', { desc = "Paste before from clipboard" })

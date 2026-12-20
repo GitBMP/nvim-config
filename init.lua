@@ -20,4 +20,3 @@ require("lazy").setup("plugins")
 vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.breakindent = false
-vim.opt.clipboard = "unnamedplus"
